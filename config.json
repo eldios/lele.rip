@@ -6,7 +6,7 @@
   },
   "email": "me@lele.rip",
   "ps1_hostname": "lele.rip",
-  "ps1_username": "lele",
+  "ps1_username": "me",
   "repo": "https://github.com/eldios/lele.rip",
   "resume_url": "/Lele_CV.pdf",
   "profile_stack": ["Linux", "Kubernetes", "ArgoCD", "GitOps & Automation"],

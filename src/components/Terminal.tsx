@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from '../styles/home.module.css';
 import { shell } from '../utils/shell';
+import { BoltIcon, CvIcon } from './Icons';
 import { History } from './history/History';
 import { useHistory } from './history/hook';
 import { Input } from './input';
 
-const suggestions = ['cv', 'stack', 'sudo', 'vim', 'emacs'];
+const suggestions = [
+  { cmd: 'cv', kind: 'doc' as const },
+  { cmd: 'stack', kind: 'cmd' as const },
+  { cmd: 'sudo', kind: 'fun' as const },
+  { cmd: 'vim', kind: 'fun' as const },
+  { cmd: 'emacs', kind: 'fun' as const },
+];
 
 export const Terminal = () => {
   const transcript = useRef<HTMLDivElement>(null);
@@ -31,6 +38,7 @@ export const Terminal = () => {
     setRunning(true);
     setLastCommandIndex(0);
     setCommand('');
+    window.dispatchEvent(new CustomEvent('lele:boost'));
     try {
       await shell(
         value,
@@ -62,15 +70,25 @@ export const Terminal = () => {
         />
 
         <div className={styles.suggestions}>
-          <span>try:</span>
-          {suggestions.map((suggestion) => (
+          <span className={styles.tryLabel}>try:</span>
+          {suggestions.map(({ cmd, kind }) => (
             <button
-              key={suggestion}
+              key={cmd}
               type="button"
               disabled={running}
-              onClick={() => void runCommand(suggestion)}
+              data-kind={kind}
+              onClick={() => void runCommand(cmd)}
             >
-              {suggestion}
+              {kind === 'doc' ? (
+                <CvIcon className={styles.tabIcon} />
+              ) : kind === 'fun' ? (
+                <BoltIcon className={styles.tabIcon} />
+              ) : (
+                <span className={styles.tabGlyph} aria-hidden="true">
+                  &gt;
+                </span>
+              )}
+              <span>{cmd}</span>
             </button>
           ))}
         </div>
