@@ -1,0 +1,18 @@
+{
+  "name": "Lele 'eldios' Calo",
+  "social": {
+    "github": "eldios",
+    "linkedin": "emanuelecalo"
+  },
+  "email": "me@lele.rip",
+  "ps1_hostname": "lele.rip",
+  "ps1_username": "lele",
+  "repo": "https://github.com/eldios/lele.rip",
+  "resume_url": "/Lele_CV.pdf",
+  "profile_stack": ["Linux", "Kubernetes", "ArgoCD", "GitOps & Automation"],
+  "donate_urls": {
+    "paypal": "https://paypal.me/eldios",
+    "bitcoin": "bc1quuzlak9kaf9wf4fqr0j9fly2u3m6l43sppus8a",
+    "solana": "Hv4sN331EW8K1To8fGPrD4JkRQQ5nYQQ3aRZtKjUKCP9"
+  }
+}
